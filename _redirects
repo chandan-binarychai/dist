@@ -1,0 +1,7 @@
+# Proxy the game's API calls to the live backend.
+# status 200 = rewrite, so the browser sees it as same-origin (no CORS).
+# Must come before the SPA fallback below.
+/process/*  https://whatsyourflavourtoday.theofferclub.in/process/:splat  200
+
+# Single-page app: serve index.html for anything else.
+/*  /index.html  200
